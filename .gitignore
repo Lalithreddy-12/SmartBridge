@@ -1,0 +1,24 @@
+# Python internals
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# Generated plots
+plots/
+
+# MAC OS
+.DS_Store
+
+# Note: We are NOT ignoring the dataset (data/) or the model (.sav) 
+# as they are required for this specific project demo to run immediately after cloning.
+# In a real production environment, you would typically ignore large binaries and datasets.

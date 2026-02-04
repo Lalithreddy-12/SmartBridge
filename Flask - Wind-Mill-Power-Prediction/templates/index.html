@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Energy Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script>
+        function toggleInput() {
+            var manualDiv = document.getElementById('manual-input');
+            var apiDiv = document.getElementById('api-input');
+            var inputType = document.querySelector('input[name="input_type"]:checked').value;
+
+            var manualInputs = manualDiv.querySelectorAll('input');
+            var apiInputs = apiDiv.querySelectorAll('input');
+
+            if (inputType === 'manual') {
+                manualDiv.style.display = 'block';
+                apiDiv.style.display = 'none';
+
+                manualInputs.forEach(input => input.setAttribute('required', ''));
+                apiInputs.forEach(input => input.removeAttribute('required'));
+            } else {
+                manualDiv.style.display = 'none';
+                apiDiv.style.display = 'block';
+
+                manualInputs.forEach(input => input.removeAttribute('required'));
+                // API inputs are not strict required in HTML logic usually, 
+                // but let's make them required if needed. 
+                // For now, removing required from manual is the key fix.
+                apiInputs.forEach(input => input.setAttribute('required', ''));
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Wind Turbine Energy Prediction</h1>
+
+        {% if error_message %}
+        <div class="error">{{ error_message }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+            <div class="toggle-group">
+                <label>
+                    <input type="radio" name="input_type" value="manual" checked onchange="toggleInput()"> Manual Input
+                </label>
+                <label>
+                    <input type="radio" name="input_type" value="api" onchange="toggleInput()"> Use Weather API
+                </label>
+            </div>
+
+            <div id="manual-input">
+                <div class="form-group">
+                    <label>Wind Speed (m/s):</label>
+                    <input type="number" step="0.01" name="wind_speed" required>
+                </div>
+                <div class="form-group">
+                    <label>Wind Direction (°):</label>
+                    <input type="number" step="0.01" name="wind_direction" required>
+                </div>
+                <div class="form-group">
+                    <label>Temperature (°C):</label>
+                    <input type="number" step="0.01" name="temperature" required>
+                </div>
+                <div class="form-group">
+                    <label>Theoretical Power (KWh):</label>
+                    <input type="number" step="0.01" name="theoretical_power" required>
+                </div>
+            </div>
+
+            <div id="api-input" style="display:none;">
+                <div class="form-group">
+                    <label>City Name:</label>
+                    <input type="text" name="city">
+                </div>
+                <div class="form-group">
+                    <label>OpenWeather API Key:</label>
+                    <input type="text" name="api_key" value="d9dffbdb8131c7cf9995dde54cf47b89"
+                        placeholder="Enter your API Key">
+                </div>
+            </div>
+
+            <button type="submit">Predict Energy</button>
+        </form>
+    </div>
+</body>
+
+</html>
