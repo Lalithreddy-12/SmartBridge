@@ -13,9 +13,6 @@ env/
 .vscode/
 .idea/
 
-# Generated plots
-plots/
-
 # MAC OS
 .DS_Store
 

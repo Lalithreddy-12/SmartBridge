@@ -17,22 +17,22 @@ The solution includes:
 ## Project Structure
 ```
 SmartBridge/
-├── data/
-│   └── wind_data.csv               # Synthetic dataset
-├── Flask - Wind-Mill-Power-Prediction/
-│   ├── static/
-│   │   └── styles.css              # Modern UI styling
-│   ├── templates/
-│   │   ├── index.html              # Input form
-│   │   └── result.html             # Prediction result
+├── Document/
+│   └── Project_Documentation.pdf   # Generated Project Report
+├── Project_Files/                  # Source Code & Artifacts
+│   ├── data/
+│   │   └── wind_data.csv           # Synthetic dataset
 │   ├── windApp.py                  # Main Flask Application
-│   └── power_prediction.sav        # Trained ML Model
-├── plots/                          # Generated visualizations
-├── generate_data.py                # Data generation script
-├── wind_turbine_energy_prediction.py # Model training script
-├── visualization.py                # Visualization script
-├── compare_models.py               # Model comparison script
-├── test_model.py                   # Verification script
+│   ├── power_prediction.sav        # Trained ML Model
+│   ├── plots/                      # Generated visualizations
+│   ├── static/                     # CSS & Assets
+│   ├── templates/                  # HTML Templates
+│   ├── generate_data.py            # Data generation script
+│   ├── wind_turbine_energy_prediction.py # Model training script
+│   ├── visualization.py            # Visualization script
+│   ├── compare_models.py           # Model comparison script
+│   ├── test_model.py               # Verification script
+│   └── generate_pdf_report.py      # PDF Generation script
 └── README.md
 ```
 
@@ -50,6 +50,8 @@ pip install numpy pandas scikit-learn flask matplotlib seaborn requests
 ### 1. Data Generation & Training (Optional)
 If you want to regenerate the data or retrain the model:
 ```bash
+cd "Project_Files"
+
 # Generate Dataset
 python generate_data.py
 
@@ -60,16 +62,18 @@ python wind_turbine_energy_prediction.py
 ### 2. Visualize Data
 To see heatmaps and power curve plots:
 ```bash
+cd "Project_Files"
 python visualization.py
 ```
-Check the `plots/` folder for the images.
+Check the `Project_Files/plots/` folder for the images.
 
 ### 3. Run the Web Application
 Start the Flask server:
 ```bash
-cd "Flask - Wind-Mill-Power-Prediction"
+cd "Project_Files"
 python windApp.py
 ```
+*(Note: Ensure templates and static folders are in the correct location relative to the script)*
 *   Open your browser and go to `http://127.0.0.1:5000`.
 
 ## Features
